@@ -15,7 +15,7 @@
 import { panchalHospital } from './hospitals/panchal';
 import { cityCareHospital } from './hospitals/demo';
 import { sumitMultispecialityHospital } from './hospitals/sumitMultispeciality';
-import { bougainvilleaHospital } from './hospitals/Bougainvillea';
+import { bougainvilleaHospital } from './hospitals/bougainvillea';
 import type { Department, Doctor, HospitalConfig } from './types';
 
 export * from './types';

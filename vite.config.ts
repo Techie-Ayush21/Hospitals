@@ -6,7 +6,7 @@ import { defineConfig, type Plugin } from 'vite'
 import { panchalHospital } from './src/data/hospitals/panchal.js'
 import { cityCareHospital } from './src/data/hospitals/demo.js'
 import { sumitMultispecialityHospital } from './src/data/hospitals/sumitMultispeciality.js'
-import { bougainvilleaHospital } from './src/data/hospitals/Bougainvillea.js'
+import { bougainvilleaHospital } from './src/data/hospitals/bougainvillea.js'
 
 const hospitalPreviews = {
   panchal: panchalHospital,
