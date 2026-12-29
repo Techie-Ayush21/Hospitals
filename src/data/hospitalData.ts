@@ -25,10 +25,23 @@ export const hospitals: Record<string, HospitalConfig> = {
   sumitmultispeciality: sumitMultispecialityHospital,
 };
 
+declare global {
+  interface Window {
+    __HOSPITAL_ID__?: string;
+  }
+}
+
 const DEFAULT_HOSPITAL_ID = 'panchal';
 
 function resolveHospitalId(): string | null {
   if (typeof window !== 'undefined') {
+    // 1. Injected by dist/<id>/index.html for custom WhatsApp/OG previews
+    const injectedId = window.__HOSPITAL_ID__?.trim().toLowerCase();
+    if (injectedId && injectedId in hospitals) {
+      return injectedId;
+    }
+
+    // 2. URL query param (?h=<id>) for local dev & backwards compatibility
     const paramId = new URLSearchParams(window.location.search).get('h')?.trim().toLowerCase();
     if (paramId && paramId in hospitals) {
       return paramId;
@@ -38,6 +51,7 @@ function resolveHospitalId(): string | null {
     }
   }
 
+  // 3. Env var for dedicated single-client deployments
   const envId = import.meta.env.VITE_HOSPITAL_ID?.trim().toLowerCase();
   if (envId && envId in hospitals) {
     return envId;
@@ -46,11 +60,43 @@ function resolveHospitalId(): string | null {
   return null;
 }
 
+function adjustAssetPath(path: string): string {
+  if (typeof window !== 'undefined' && window.__HOSPITAL_ID__ && path.startsWith('./')) {
+    return `../${path.slice(2)}`;
+  }
+  return path;
+}
+
+function withResolvedAssets(config: HospitalConfig): HospitalConfig {
+  if (typeof window === 'undefined' || !window.__HOSPITAL_ID__) {
+    return config;
+  }
+  return {
+    ...config,
+    hero: {
+      ...config.hero,
+      imageJpg: adjustAssetPath(config.hero.imageJpg),
+    },
+    doctors: config.doctors.map((doc) => ({
+      ...doc,
+      photoJpg: adjustAssetPath(doc.photoJpg),
+    })),
+    facilities: {
+      ...config.facilities,
+      photos: config.facilities.photos.map((photo) => ({
+        ...photo,
+        srcJpg: adjustAssetPath(photo.srcJpg),
+      })),
+    },
+  };
+}
+
 export const activeHospitalId: string | null = resolveHospitalId();
 export const isValidHospital: boolean = activeHospitalId !== null;
 export const availableHospitalIds: string[] = Object.keys(hospitals);
-export const hospitalData: HospitalConfig =
-  activeHospitalId !== null ? hospitals[activeHospitalId] : hospitals[DEFAULT_HOSPITAL_ID];
+export const hospitalData: HospitalConfig = withResolvedAssets(
+  activeHospitalId !== null ? hospitals[activeHospitalId] : hospitals[DEFAULT_HOSPITAL_ID]
+);
 
 export type TimeSlot = (typeof hospitalData.bookingSlots)[number];
 
