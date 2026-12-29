@@ -8,6 +8,7 @@ import { cityCareHospital } from './src/data/hospitals/demo.js'
 import { sumitMultispecialityHospital } from './src/data/hospitals/sumitMultispeciality.js'
 import { bougainvilleaHospital } from './src/data/hospitals/bougainvillea.js'
 import { panipatHeartHospital } from './src/data/hospitals/panipatheart.js'
+import { snHospital } from './src/data/hospitals/snhospital.js'
 
 const hospitalPreviews = {
   panchal: panchalHospital,
@@ -15,6 +16,7 @@ const hospitalPreviews = {
   sumitmultispeciality: sumitMultispecialityHospital,
   bougainvillea: bougainvilleaHospital,
   panipatheart: panipatHeartHospital,
+  snhospital: snHospital,
 }
 
 function escapeHtml(value: string): string {
