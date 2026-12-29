@@ -1,5 +1,5 @@
-import type { HospitalConfig } from '../types';
-import { panchalHospital } from './panchal';
+import type { HospitalConfig } from '../types.js';
+import { panchalHospital } from './panchal.js';
 
 /**
  * Sample hospital config for testing multi-hospital pitch links:

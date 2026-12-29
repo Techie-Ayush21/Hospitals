@@ -1,4 +1,4 @@
-import type { HospitalConfig } from '../types';
+import type { HospitalConfig } from '../types.js';
 
 export const panchalHospital: HospitalConfig = {
   // --- Identity & Branding ---
