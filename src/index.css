@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0F2A44;
+  --color-navy-dark: #0A1E31;
+  --color-navy-soft: #173B5E;
+  --color-teal: #0D7A7A;
+  --color-teal-dark: #0A6363;
+  --color-teal-soft: #F0FDFA;
+  --color-teal-border: #CCFBF1;
+  --color-surface: #F8FAFC;
+  --color-surface-alt: #F1F5F9;
+  --color-hairline: #E2E8F0;
+  --color-ink: #1E293B;
+  --color-ink-muted: #475569;
+  --color-emergency: #B91C1C;
+  --color-emergency-dark: #991B1B;
+  --color-emergency-soft: #FEF2F2;
+  --color-emergency-border: #FECACA;
+
+  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #FFFFFF;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.625;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-navy);
+    letter-spacing: -0.02em;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Subtle clinical card elevation for formal hover feedback */
+  .clinical-card {
+    transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .clinical-card:hover {
+    border-color: var(--color-teal);
+    box-shadow: 0 8px 24px -10px rgba(15, 42, 68, 0.12),
+      0 2px 6px -2px rgba(15, 42, 68, 0.05);
+  }
+
+  /* Subtle input styling with clear contrast for older readers */
+  .clinical-input {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background-color: #FFFFFF;
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #1E293B;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .clinical-input::placeholder {
+    color: #64748B;
+  }
+
+  .clinical-input:hover {
+    border-color: #94A3B8;
+  }
+
+  .clinical-input:focus {
+    outline: none;
+    border-color: #0D7A7A;
+    box-shadow: 0 0 0 3px rgba(13, 122, 122, 0.14);
+  }
+
+  .clinical-input[aria-invalid="true"] {
+    border-color: #B91C1C;
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
