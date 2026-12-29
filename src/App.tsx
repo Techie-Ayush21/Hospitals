@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { getDepartmentById, hospitalData } from './data/hospitalData';
+import { getDepartmentById, hospitalData, isValidHospital } from './data/hospitalData';
 import type { Doctor } from './data/hospitalData';
+import { NotFoundPage } from './components/NotFoundPage';
 import { BookingModal } from './components/BookingModal';
 import { BookingSection } from './components/BookingSection';
 import { DoctorsSection } from './components/DoctorsSection';
@@ -26,6 +27,15 @@ export function App() {
   const [preselectedDoctorId, setPreselectedDoctorId] = useState<string>('any');
   const [selectionNonce, setSelectionNonce] = useState<number>(0);
   const [highlightNotice, setHighlightNotice] = useState<string | null>(null);
+
+  // Sync browser tab title with the active hospital (?h=... pitch link)
+  useEffect(() => {
+    if (!isValidHospital) {
+      document.title = '404 — Preview Not Found';
+      return;
+    }
+    document.title = `${hospitalData.name} | ${hospitalData.tagline}, ${hospitalData.brandSubtext}`;
+  }, []);
 
   // Track visible section to drive active indicator in sticky header
   useEffect(() => {
@@ -94,6 +104,10 @@ export function App() {
   const handleCloseModal = useCallback(() => {
     setIsModalOpen(false);
   }, []);
+
+  if (!isValidHospital) {
+    return <NotFoundPage />;
+  }
 
   return (
     <MotionConfig reducedMotion="user">
