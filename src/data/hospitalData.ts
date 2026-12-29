@@ -18,6 +18,7 @@ import { sumitMultispecialityHospital } from './hospitals/sumitMultispeciality';
 import { bougainvilleaHospital } from './hospitals/bougainvillea';
 import { panipatHeartHospital } from './hospitals/panipatheart';
 import { snHospital } from './hospitals/snhospital';
+import { altairHospital } from './hospitals/altair';
 import type { Department, Doctor, HospitalConfig } from './types';
 
 export * from './types';
@@ -29,6 +30,7 @@ export const hospitals: Record<string, HospitalConfig> = {
   bougainvillea: bougainvilleaHospital,
   panipatheart: panipatHeartHospital,
   snhospital: snHospital,
+  altair: altairHospital,
 };
 
 declare global {
