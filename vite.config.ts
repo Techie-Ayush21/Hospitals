@@ -3,9 +3,9 @@ import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vite'
-import { panchalHospital } from './src/data/hospitals/panchal'
-import { cityCareHospital } from './src/data/hospitals/demo'
-import { sumitMultispecialityHospital } from './src/data/hospitals/sumitMultispeciality'
+import { panchalHospital } from './src/data/hospitals/panchal.js'
+import { cityCareHospital } from './src/data/hospitals/demo.js'
+import { sumitMultispecialityHospital } from './src/data/hospitals/sumitMultispeciality.js'
 
 const hospitalPreviews = {
   panchal: panchalHospital,
